@@ -1,0 +1,8 @@
+{
+  "name": "Telegram-Bridge",
+  "slug": "telegram-bridge",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Sendet neue Wall-Beiträge, Forum-Themen und Events an einen Telegram-Chat.",
+  "category": "externe_dienste"
+}

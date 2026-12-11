@@ -1,0 +1,158 @@
+{
+  "plugins": [
+    {
+      "slug": "adventskalender",
+      "name": "Adventskalender",
+      "version": "1.0.0",
+      "description": "24 Türchen im Dezember mit Punkten, Badges und Streak-Bonus.",
+      "path": "plugins/adventskalender"
+    },
+    {
+      "slug": "ankuendigung-laufschrift",
+      "name": "Ankündigungs-Banner & Laufschrift",
+      "version": "1.0.0",
+      "description": "Ankündigungs-Banner unter dem Header plus Laufschrift (Ticker) oben auf jeder Seite – wie bei Primetime Network. Einstellungen im Plugin Manager.",
+      "path": "plugins/ankuendigung-laufschrift"
+    },
+    {
+      "slug": "beispiel-plugin",
+      "name": "Beispiel-Plugin",
+      "version": "1.0",
+      "description": "Beispiel-Plugin für das Plugin-System (v6.8): zeigt nur eine Info-Seite im Admin-Panel. Standardmäßig deaktiviert.",
+      "path": "plugins/beispiel-plugin"
+    },
+    {
+      "slug": "benachrichtigungs-einstellungen",
+      "name": "Benachrichtigungs-Einstellungen",
+      "version": "1.0.0",
+      "description": "Mitglieder schalten Benachrichtigungen pro Typ ein und aus.",
+      "path": "plugins/benachrichtigungs-einstellungen"
+    },
+    {
+      "slug": "countdown",
+      "name": "Countdown",
+      "version": "1.0.0",
+      "description": "Countdown bis zum nächsten Event auf der Startseite.",
+      "path": "plugins/countdown"
+    },
+    {
+      "slug": "discord-webhook",
+      "name": "Discord-Webhook",
+      "version": "1.0.0",
+      "description": "Sendet neue Wall-Beiträge, Forum-Themen und Events an einen Discord-Webhook.",
+      "path": "plugins/discord-webhook"
+    },
+    {
+      "slug": "event-warteliste",
+      "name": "Event-Warteliste",
+      "version": "1.0.0",
+      "description": "Teilnehmerlimit mit Warteliste und automatischem Nachrücken.",
+      "path": "plugins/event-warteliste"
+    },
+    {
+      "slug": "events-plus",
+      "name": "Events-Plus",
+      "version": "1.0.0",
+      "description": "Kalender-Export (.ics) für Events und Erinnerung 1 Tag vorher.",
+      "path": "plugins/events-plus"
+    },
+    {
+      "slug": "fehler-alarm",
+      "name": "Fehler-Alarm",
+      "version": "1.0.0",
+      "description": "Protokolliert fatale PHP-Fehler und zeigt die letzten 50 im Admin.",
+      "path": "plugins/fehler-alarm"
+    },
+    {
+      "slug": "frage-des-tages",
+      "name": "Frage des Tages",
+      "version": "1.0.0",
+      "description": "Jeden Tag eine Frage — Antworten erst nach der eigenen Antwort sichtbar, +5 Punkte.",
+      "path": "plugins/frage-des-tages"
+    },
+    {
+      "slug": "freunde-vorschlaege",
+      "name": "Freunde-Vorschläge",
+      "version": "1.0.0",
+      "description": "Zeigt „Kennst du …?“ mit Mitgliedern, die gemeinsame Freunde oder Squads haben.",
+      "path": "plugins/freunde-vorschlaege"
+    },
+    {
+      "slug": "gaeste-hilfe",
+      "name": "Gäste-Hilfe",
+      "version": "1.0.0",
+      "description": "Hilfe-Chat für Gäste mit FAQ-Stichwortsuche.",
+      "path": "plugins/gaeste-hilfe"
+    },
+    {
+      "slug": "link-vorschau",
+      "name": "Link-Vorschau",
+      "version": "1.0.0",
+      "description": "Zeigt unter Wall-Beiträgen eine Vorschaukarte für den ersten externen Link.",
+      "path": "plugins/link-vorschau"
+    },
+    {
+      "slug": "quiz-editor",
+      "name": "Quiz-Editor",
+      "version": "1.0.0",
+      "description": "Mitglieder erstellen eigene Quizze — erst nach Freigabe spielbar.",
+      "path": "plugins/quiz-editor"
+    },
+    {
+      "slug": "saison-effekte",
+      "name": "Saison-Effekte",
+      "version": "1.0.0",
+      "description": "Schneeflocken im Winter und Konfetti bei Erfolgen.",
+      "path": "plugins/saison-effekte"
+    },
+    {
+      "slug": "seo-paket",
+      "name": "SEO-Paket",
+      "version": "1.0.0",
+      "description": "Meta-Tags, Open Graph, Canonical, robots.txt und XML-Sitemap.",
+      "path": "plugins/seo-paket"
+    },
+    {
+      "slug": "telegram-bridge",
+      "name": "Telegram-Bridge",
+      "version": "1.0.0",
+      "description": "Sendet neue Wall-Beiträge, Forum-Themen und Events an einen Telegram-Chat.",
+      "path": "plugins/telegram-bridge"
+    },
+    {
+      "slug": "tickets",
+      "name": "Tickets",
+      "version": "1.0.0",
+      "description": "Support-Tickets für Mitglieder mit Antworten vom Team.",
+      "path": "plugins/tickets"
+    },
+    {
+      "slug": "twitch-status",
+      "name": "Twitch-Status",
+      "version": "1.0.0",
+      "description": "Zeigt den Live-Status des Twitch-Kanals auf der Startseite und bei Streams.",
+      "path": "plugins/twitch-status"
+    },
+    {
+      "slug": "versionsverlauf",
+      "name": "Versionsverlauf",
+      "version": "1.0.0",
+      "description": "Sichert alte Stände von Artikeln und News und stellt sie wieder her.",
+      "path": "plugins/versionsverlauf"
+    },
+    {
+      "slug": "willkommens-paket",
+      "name": "Willkommens-Paket",
+      "version": "1.0.0",
+      "description": "Onboarding-Checkliste für neue Mitglieder mit +25 Punkten bei Abschluss.",
+      "path": "plugins/willkommens-paket"
+    },
+    {
+      "slug": "wochen-statistik",
+      "name": "Wochen-Statistik",
+      "version": "1.0.0",
+      "description": "Wöchentliche Auswertung: Top 5 der Woche, neue Mitglieder, aktivste Themen.",
+      "path": "plugins/wochen-statistik"
+    }
+  ]
+}

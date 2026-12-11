@@ -1,0 +1,8 @@
+{
+  "name": "Fehler-Alarm",
+  "slug": "fehler-alarm",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Protokolliert fatale PHP-Fehler und zeigt die letzten 50 im Admin.",
+  "category": "system"
+}

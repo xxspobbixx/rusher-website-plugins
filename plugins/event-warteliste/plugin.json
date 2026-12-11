@@ -1,0 +1,8 @@
+{
+  "name": "Event-Warteliste",
+  "slug": "event-warteliste",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Teilnehmerlimit mit Warteliste und automatischem Nachrücken.",
+  "category": "community"
+}

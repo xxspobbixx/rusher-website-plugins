@@ -1,0 +1,8 @@
+{
+  "name": "Benachrichtigungs-Einstellungen",
+  "slug": "benachrichtigungs-einstellungen",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Mitglieder schalten Benachrichtigungen pro Typ ein und aus.",
+  "category": "system"
+}

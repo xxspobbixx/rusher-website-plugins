@@ -1,0 +1,8 @@
+{
+  "name": "Discord-Webhook",
+  "slug": "discord-webhook",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Sendet neue Wall-Beiträge, Forum-Themen und Events an einen Discord-Webhook.",
+  "category": "externe_dienste"
+}

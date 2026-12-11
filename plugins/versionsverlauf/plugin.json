@@ -1,0 +1,8 @@
+{
+  "name": "Versionsverlauf",
+  "slug": "versionsverlauf",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Sichert alte Stände von Artikeln und News und stellt sie wieder her.",
+  "category": "system"
+}

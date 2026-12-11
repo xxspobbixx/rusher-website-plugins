@@ -1,0 +1,8 @@
+{
+  "name": "Events-Plus",
+  "slug": "events-plus",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Kalender-Export (.ics) für Events und Erinnerung 1 Tag vorher.",
+  "category": "community"
+}

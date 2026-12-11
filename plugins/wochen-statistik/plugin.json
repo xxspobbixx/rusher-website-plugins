@@ -1,0 +1,8 @@
+{
+  "name": "Wochen-Statistik",
+  "slug": "wochen-statistik",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Wöchentliche Auswertung: Top 5 der Woche, neue Mitglieder, aktivste Themen.",
+  "category": "system"
+}

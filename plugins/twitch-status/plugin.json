@@ -1,0 +1,8 @@
+{
+  "name": "Twitch-Status",
+  "slug": "twitch-status",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Zeigt den Live-Status des Twitch-Kanals auf der Startseite und bei Streams.",
+  "category": "externe_dienste"
+}
