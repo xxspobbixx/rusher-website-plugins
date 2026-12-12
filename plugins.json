@@ -115,8 +115,8 @@
     {
       "slug": "hilfe-chatbot",
       "name": "Hilfe-Chatbot",
-      "version": "1.0.0",
-      "description": "Ausführlicher Hilfe-Bot für die Shoutbox (alle Kanäle, auch Chat-Leiste) mit Befehlen für Mitglieder und Moderation: !hilfe, !regeln, !punkte, !event, !wuerfel, !witz, !clearchat, !mute, !slowmode, !pin, !umfrage u. v. m. Eigene Befehle, FAQ-Auto-Antworten, Willkommens-Nachricht und Befehls-Log. Einstellungen im Plugin Manager.",
+      "version": "1.1.0",
+      "description": "Ausführlicher Hilfe-Bot für die Shoutbox (alle Kanäle, auch Chat-Leiste) mit Moderation und AutoMod: Mitglieder-Befehle (!hilfe, !regeln, !punkte, !event, !report, !wuerfel, !witz), Moderation (!warn, !timeout, !ban, !del, !lock, !userinfo, !modlog, !clearchat, !mute, !slowmode, !pin, !umfrage), AutoMod (Wort-, Link-, Caps-, Spam- und Zalgo-Filter mit Verwarnungs-Eskalation), Timer-Nachrichten, eigene Befehle, FAQ-Auto-Antworten und Mod-Log. Einstellungen im Plugin Manager.",
       "path": "plugins/hilfe-chatbot"
     },
     {
