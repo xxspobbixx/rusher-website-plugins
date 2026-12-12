@@ -29,6 +29,13 @@
       "path": "plugins/benachrichtigungs-einstellungen"
     },
     {
+      "slug": "besucherstatistik",
+      "name": "Besucherstatistik",
+      "version": "1.0.0",
+      "description": "Datenschutzfreundliche Besucherstatistik: Aufrufe und Besucher pro Tag, Top-Seiten und Herkunfts-Domains — ohne IP-Adressen und ohne Tracking-Cookies.",
+      "path": "plugins/besucherstatistik"
+    },
+    {
       "slug": "countdown",
       "name": "Countdown",
       "version": "1.0.0",
@@ -41,6 +48,27 @@
       "version": "1.0.0",
       "description": "Sendet neue Wall-Beiträge, Forum-Themen und Events an einen Discord-Webhook.",
       "path": "plugins/discord-webhook"
+    },
+    {
+      "slug": "discord-widget",
+      "name": "Discord-Server-Widget",
+      "version": "1.0.0",
+      "description": "Zeigt das Discord-Server-Widget auf der Startseite: Online-Anzahl, Mitglieder mit Avatar und Status sowie „Discord beitreten“-Button. Das Widget muss in den Discord-Servereinstellungen aktiviert sein.",
+      "path": "plugins/discord-widget"
+    },
+    {
+      "slug": "einladungslink",
+      "name": "Einladungslink mit Punkten",
+      "version": "1.0.0",
+      "description": "Persönlicher Einladungslink je Mitglied: Werber und Eingeladener bekommen Punkte bei der Registrierung. Mit Cookie (30 Tage), IP-Limit gegen Missbrauch und Übersicht im Plugin Manager.",
+      "path": "plugins/einladungslink"
+    },
+    {
+      "slug": "email-benachrichtigungen",
+      "name": "E-Mail-Benachrichtigungen",
+      "version": "1.0.0",
+      "description": "Mitglieder bekommen auf Wunsch E-Mails zu privaten Nachrichten, Freundschaftsanfragen, Events, Wall und Forum (Opt-in pro Typ, SMTP oder PHP mail()). Einstellungen im Plugin Manager.",
+      "path": "plugins/email-benachrichtigungen"
     },
     {
       "slug": "event-warteliste",
@@ -85,11 +113,32 @@
       "path": "plugins/gaeste-hilfe"
     },
     {
+      "slug": "hilfe-chatbot",
+      "name": "Hilfe-Chatbot",
+      "version": "1.0.0",
+      "description": "Ausführlicher Hilfe-Bot für die Shoutbox (alle Kanäle, auch Chat-Leiste) mit Befehlen für Mitglieder und Moderation: !hilfe, !regeln, !punkte, !event, !wuerfel, !witz, !clearchat, !mute, !slowmode, !pin, !umfrage u. v. m. Eigene Befehle, FAQ-Auto-Antworten, Willkommens-Nachricht und Befehls-Log. Einstellungen im Plugin Manager.",
+      "path": "plugins/hilfe-chatbot"
+    },
+    {
       "slug": "link-vorschau",
       "name": "Link-Vorschau",
       "version": "1.0.0",
       "description": "Zeigt unter Wall-Beiträgen eine Vorschaukarte für den ersten externen Link.",
       "path": "plugins/link-vorschau"
+    },
+    {
+      "slug": "partner-seiten",
+      "name": "Partner-Seiten",
+      "version": "1.0.0",
+      "description": "Partner-Seiten mit Logo, Beschreibung und Kategorien, Klickzähler und Logo-Leiste auf der Startseite. Pflege im Plugin Manager.",
+      "path": "plugins/partner-seiten"
+    },
+    {
+      "slug": "pwa-app",
+      "name": "PWA / App installieren",
+      "version": "1.0.0",
+      "description": "Macht die Seite als App installierbar (PWA): Web-App-Manifest, Service Worker mit Offline-Seite und „App installieren“-Button. Einstellungen im Plugin Manager.",
+      "path": "plugins/pwa-app"
     },
     {
       "slug": "quiz-editor",
@@ -113,6 +162,13 @@
       "path": "plugins/seo-paket"
     },
     {
+      "slug": "spielserver-status",
+      "name": "Spielserver-Status",
+      "version": "1.0.0",
+      "description": "Zeigt den Status eines Spielservers auf der Startseite: Minecraft (Server List Ping mit Spielern, Version, MOTD) oder generischer TCP-Ping (online/offline + Antwortzeit). Mit Cache, ohne externen Dienst.",
+      "path": "plugins/spielserver-status"
+    },
+    {
       "slug": "telegram-bridge",
       "name": "Telegram-Bridge",
       "version": "1.0.0",
@@ -127,6 +183,13 @@
       "path": "plugins/tickets"
     },
     {
+      "slug": "turnier-brackets",
+      "name": "Turnier-Brackets",
+      "version": "1.0.0",
+      "description": "Single-Elimination-Turniere mit Anmeldung, Bracket-Ansicht, Ergebnis-Meldung und Punkten für Platz 1–3. Verwaltung im Plugin Manager, Turnierseite für Mitglieder.",
+      "path": "plugins/turnier-brackets"
+    },
+    {
       "slug": "twitch-status",
       "name": "Twitch-Status",
       "version": "1.0.0",
@@ -139,6 +202,13 @@
       "version": "1.0.0",
       "description": "Sichert alte Stände von Artikeln und News und stellt sie wieder her.",
       "path": "plugins/versionsverlauf"
+    },
+    {
+      "slug": "wer-ist-online",
+      "name": "Wer ist online",
+      "version": "1.0.0",
+      "description": "Online-Liste für Mitglieder (Avatar, grober Bereich, online seit), Widget auf der Startseite und Unsichtbar-Schalter. Gäste sehen nur die Anzahl.",
+      "path": "plugins/wer-ist-online"
     },
     {
       "slug": "willkommens-paket",

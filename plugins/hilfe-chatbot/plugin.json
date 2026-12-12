@@ -1,0 +1,8 @@
+{
+  "name": "Hilfe-Chatbot",
+  "slug": "hilfe-chatbot",
+  "version": "1.0.0",
+  "author": "Rusher-Website",
+  "description": "Ausführlicher Hilfe-Bot für die Shoutbox (alle Kanäle, auch Chat-Leiste) mit Befehlen für Mitglieder und Moderation: !hilfe, !regeln, !punkte, !event, !wuerfel, !witz, !clearchat, !mute, !slowmode, !pin, !umfrage u. v. m. Eigene Befehle, FAQ-Auto-Antworten, Willkommens-Nachricht und Befehls-Log. Einstellungen im Plugin Manager.",
+  "category": "community"
+}

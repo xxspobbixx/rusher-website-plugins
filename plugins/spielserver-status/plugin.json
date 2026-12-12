@@ -1,0 +1,1 @@
+{"author":"Rusher-Website","category":"externe_dienste","description":"Zeigt den Status eines Spielservers auf der Startseite: Minecraft (Server List Ping mit Spielern, Version, MOTD) oder generischer TCP-Ping (online/offline + Antwortzeit). Mit Cache, ohne externen Dienst.","name":"Spielserver-Status","slug":"spielserver-status","version":"1.0.0"}
