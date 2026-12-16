@@ -1,13 +1,18 @@
 <?php
-// Discord-Server-Widget (Plugin, v1.0.0) — zeigt auf der Startseite das
+// Discord-Server-Widget (Plugin, v1.1.0) — zeigt auf der Startseite das
 // offizielle Discord-Server-Widget: Online-Anzahl, online Mitglieder
 // (Avatar, Name, Status-Punkt) und „Discord beitreten"-Button.
 // Datenquelle: https://discord.com/api/guilds/<Server-ID>/widget.json
 // (serverseitig geholt und für die eingestellte Cache-Zeit in den
 // Einstellungen zwischengespeichert, damit die Startseite nie auf
-// Discord wartet). Wichtig: Das Widget muss in den Discord-
-// Servereinstellungen aktiviert sein (Servereinstellungen → Widget),
-// sonst liefert Discord 403/404 und das Plugin zeigt einen Hinweis.
+// Discord wartet). Ist das Widget in Discord nicht aktiviert (403/404)
+// oder keine Server-ID eingetragen, fällt das Plugin auf die öffentliche
+// Einladungs-API zurück (GET /invites/<Code>?with_counts=true): Server-
+// name, Mitglieder- und Online-Anzahl plus Beitreten-Button funktionieren
+// dann auch ohne Widget-Aktivierung, nur die Liste der Online-Mitglieder
+// mit Avataren gibt es nur über das aktivierte Widget. Dafür muss der
+// Einladungs-Link in den Einstellungen eingetragen sein. Einrichtungs-
+// und Fehlerhinweise sehen nur Panel-Admins, Gäste nie.
 // Einstellungen: Admin → Plugin Manager → „Discord-Server-Widget" →
 // Einstellungen. Standardmäßig deaktiviert (Plugin erst aktivieren).
 //
@@ -172,9 +177,8 @@ if (!function_exists('dwFetchWidget')) {
      * Rückgabe: ['ok'=>bool, 'http'=>int, 'data'=>?array, 'error'=>string]
      * error: '' | 'disabled' (403/404) | 'unreachable' | 'invalid'
      */
-    function dwFetchWidget(string $guildId): array
+    function dwFetchJson(string $url): array
     {
-        $url = dwApiBase() . '/guilds/' . rawurlencode($guildId) . '/widget.json';
         $body = null;
         $http = 0;
         if (function_exists('curl_init')) {
@@ -190,7 +194,7 @@ if (!function_exists('dwFetchWidget')) {
                 ]);
                 $result = curl_exec($ch);
                 $http = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-                curl_close($ch);
+                // Kein curl_close(): seit PHP 8.0 wirkungslos, seit 8.5 deprecated.
                 $body = is_string($result) ? $result : null;
             }
         } else {
@@ -226,6 +230,46 @@ if (!function_exists('dwFetchWidget')) {
     }
 }
 
+if (!function_exists('dwFetchWidget')) {
+    function dwFetchWidget(string $guildId): array
+    {
+        return dwFetchJson(dwApiBase() . '/guilds/' . rawurlencode($guildId) . '/widget.json');
+    }
+}
+
+if (!function_exists('dwInviteCode')) {
+    /** Einladungs-Code aus dem gespeicherten Link ('' = keiner). */
+    function dwInviteCode(): string
+    {
+        $url = dwValidInviteUrl(dwSetting('invite_url'));
+        if ($url === '') {
+            return '';
+        }
+        $path = (string) (parse_url($url)['path'] ?? '');
+        $code = basename($path);
+        return preg_match('/^[A-Za-z0-9-]{2,32}$/', $code) === 1 ? $code : '';
+    }
+}
+
+if (!function_exists('dwFetchInvite')) {
+    /** Öffentliche Einladungs-API: braucht kein aktiviertes Widget. */
+    function dwFetchInvite(string $code): array
+    {
+        return dwFetchJson(dwApiBase() . '/invites/' . rawurlencode($code) . '?with_counts=true');
+    }
+}
+
+if (!function_exists('dwIsPanelAdmin')) {
+    function dwIsPanelAdmin(): bool
+    {
+        try {
+            return function_exists('isPanelAdmin') && isPanelAdmin();
+        } catch (Throwable $ex) {
+            return false;
+        }
+    }
+}
+
 // ---------------------------------------------------------------------
 // Cache (in den Site-Settings, Prefix plugin_discord-widget_)
 // ---------------------------------------------------------------------
@@ -243,17 +287,18 @@ if (!function_exists('dwWidgetData')) {
     function dwWidgetData(bool $force = false): array
     {
         $guildId = dwValidGuildId(dwSetting('guild_id'));
+        $inviteCode = dwInviteCode();
         $base = [
-            'configured' => $guildId !== '',
+            'configured' => $guildId !== '' || $inviteCode !== '',
             'ok' => false, 'error' => '', 'name' => '',
-            'presence_count' => null, 'members' => [],
-            'instant_invite' => '', 'checked_at' => 0,
+            'presence_count' => null, 'member_count' => null, 'members' => [],
+            'instant_invite' => '', 'checked_at' => 0, 'source' => '',
         ];
         if (!$base['configured']) {
             return $base;
         }
         $cacheMinutes = max(1, min(60, (int) dwSetting('cache_minutes')));
-        $cacheKey = hash('sha256', $guildId . '|' . dwApiBase());
+        $cacheKey = hash('sha256', $guildId . '|' . $inviteCode . '|' . dwApiBase());
         if (!$force) {
             $cached = json_decode(dwSetting('cache_json'), true);
             if (is_array($cached)
@@ -264,14 +309,34 @@ if (!function_exists('dwWidgetData')) {
                 return array_merge($base, $cached);
             }
         }
-        $fetch = dwFetchWidget($guildId);
+        $fetch = $guildId !== ''
+            ? dwFetchWidget($guildId)
+            : ['ok' => false, 'http' => 0, 'data' => null, 'error' => 'disabled'];
         $result = $base;
         $result['checked_at'] = time();
-        if (!$fetch['ok'] || !is_array($fetch['data'])) {
+        if ((!$fetch['ok'] || !is_array($fetch['data'])) && $inviteCode !== '') {
+            // Fallback ohne Widget-Aktivierung über die Einladungs-API.
+            $inviteFetch = dwFetchInvite($inviteCode);
+            if ($inviteFetch['ok'] && is_array($inviteFetch['data'])) {
+                $data = $inviteFetch['data'];
+                $guild = is_array($data['guild'] ?? null) ? $data['guild'] : [];
+                $result['ok'] = true;
+                $result['source'] = 'invite';
+                $result['name'] = mb_substr(trim((string) ($guild['name'] ?? '')), 0, 100);
+                $result['presence_count'] = isset($data['approximate_presence_count'])
+                    ? max(0, (int) $data['approximate_presence_count']) : null;
+                $result['member_count'] = isset($data['approximate_member_count'])
+                    ? max(0, (int) $data['approximate_member_count']) : null;
+                $result['instant_invite'] = dwValidInviteUrl(dwSetting('invite_url'));
+                $fetch = ['ok' => true, 'http' => 200, 'data' => null, 'error' => ''];
+            }
+        }
+        if (!$fetch['ok']) {
             $result['error'] = (string) $fetch['error'];
-        } else {
+        } elseif (is_array($fetch['data'])) {
             $data = $fetch['data'];
             $result['ok'] = true;
+            $result['source'] = 'widget';
             $result['name'] = mb_substr(trim((string) ($data['name'] ?? '')), 0, 100);
             $result['presence_count'] = isset($data['presence_count'])
                 ? max(0, (int) $data['presence_count']) : null;
@@ -370,6 +435,9 @@ if (!function_exists('dwWidgetHtml')) {
             return '';
         }
         $data = dwWidgetData($forcePreview);
+        if (!$data['ok'] && !$forcePreview && !dwIsPanelAdmin()) {
+            return ''; // Einrichtungs-/Fehlerhinweise nur für Admins.
+        }
         $invite = dwValidInviteUrl(dwSetting('invite_url'));
         if ($invite === '' && $data['instant_invite'] !== '') {
             $invite = (string) $data['instant_invite'];
@@ -385,15 +453,16 @@ if (!function_exists('dwWidgetHtml')) {
         $html .= '</div>';
 
         if (!$data['configured']) {
-            $html .= '<p class="dw-widget-meta">Es ist noch keine Discord-Server-ID eingetragen. '
-                . 'Admin → Plugin Manager → „Discord-Server-Widget" → Einstellungen: Server-ID eintragen '
-                . 'und das Widget in Discord aktivieren (Servereinstellungen → Widget).</p>';
+            $html .= '<p class="dw-widget-meta">Es ist noch keine Discord-Server-ID und kein Einladungs-Link eingetragen. '
+                . 'Admin → Plugin Manager → „Discord-Server-Widget" → Einstellungen: Server-ID oder Einladungs-Link '
+                . 'eintragen (mit Einladungs-Link geht es auch ohne aktiviertes Widget).</p>';
         } elseif (!$data['ok']) {
             if ($data['error'] === 'disabled') {
                 $html .= '<p class="dw-widget-meta">Das Discord-Widget ist für diesen Server nicht aktiviert '
-                    . 'oder die Server-ID stimmt nicht. Bitte in Discord das Widget aktivieren: '
-                    . 'Servereinstellungen → Widget → „Server-Widget aktivieren" '
-                    . '(Widget in den Discord-Servereinstellungen aktivieren).</p>';
+                    . 'oder die Server-ID stimmt nicht, und über den Einladungs-Link kamen auch keine Daten. '
+                    . 'Bitte in Discord das Widget aktivieren (Servereinstellungen → Widget → '
+                    . '„Server-Widget aktivieren", nur am PC/Web) oder einen gültigen Einladungs-Link '
+                    . 'in den Plugin-Einstellungen eintragen.</p>';
             } else {
                 $html .= '<p class="dw-widget-meta">Discord ist gerade nicht erreichbar — '
                     . 'bitte später noch einmal versuchen. Falls es dauerhaft so bleibt: '
@@ -402,7 +471,18 @@ if (!function_exists('dwWidgetHtml')) {
             }
         } else {
             $members = is_array($data['members']) ? $data['members'] : [];
-            if ($members === []) {
+            if ($members === [] && ($data['source'] ?? '') === 'invite') {
+                $parts = [];
+                if (($data['member_count'] ?? null) !== null) {
+                    $parts[] = (int) $data['member_count'] . ' Mitglieder';
+                }
+                if (($data['presence_count'] ?? null) !== null) {
+                    $parts[] = (int) $data['presence_count'] . ' online';
+                }
+                $html .= '<p class="dw-widget-meta">'
+                    . ($parts !== [] ? dwEsc(implode(' · ', $parts)) . ' — ' : '')
+                    . 'komm auf unseren Discord-Server!</p>';
+            } elseif ($members === []) {
                 $html .= '<p class="dw-widget-meta">Gerade ist niemand online — sei der Erste auf dem Server!</p>';
             } else {
                 $statusLabels = ['online' => 'online', 'idle' => 'abwesend', 'dnd' => 'bitte nicht stören'];
@@ -520,8 +600,9 @@ if (!function_exists('dwRenderAdminPage')) {
         }
         ?>
 <div class="card">
-  <h2>⚠️ Wichtig: Widget in Discord aktivieren</h2>
-  <p>Das Widget muss in den Discord-Servereinstellungen aktiviert sein: <strong>Servereinstellungen → Widget → „Server-Widget aktivieren"</strong>. Dort steht auch die Server-ID. Ohne aktiviertes Widget liefert Discord einen Fehler (403/404) und auf der Startseite erscheint nur ein Hinweis.</p>
+  <h2>Widget aktivieren — oder Einladungs-Link nutzen</h2>
+  <p>Für die Liste der Online-Mitglieder mit Avataren muss das Widget in Discord aktiviert sein: <strong>Servereinstellungen → Widget → „Server-Widget aktivieren"</strong> (nur am PC oder in der Weboberfläche, nicht in der Handy-App). Dort steht auch die Server-ID.</p>
+  <p>Geht das Aktivieren nicht, reicht der <strong>Einladungs-Link</strong> unten: Dann zeigt das Plugin Servername, Mitglieder- und Online-Anzahl und den Beitreten-Button über die öffentliche Einladungs-API, ganz ohne Widget-Aktivierung. Einrichtungs- und Fehlerhinweise sehen nur Admins, Gäste nie.</p>
   <p>Außerdem muss der Webserver <code>discord.com</code> erreichen können (ausgehende HTTPS-Verbindung). Die Daten werden zwischengespeichert (Cache), damit die Startseite nie auf Discord wartet.</p>
 </div>
 <form method="post" action="" class="form-block">
@@ -531,7 +612,7 @@ if (!function_exists('dwRenderAdminPage')) {
     <h2>Einstellungen</h2>
     <label>Discord-Server-ID <span class="muted small">(nur Ziffern, aus Servereinstellungen → Widget)</span>
       <input type="text" name="guild_id" inputmode="numeric" value="<?php echo dwEsc(dwSetting('guild_id')); ?>" placeholder="123456789012345678"></label>
-    <label>Einladungs-Link <span class="muted small">(optional, https://discord.gg/… — leer = Einladung aus dem Widget benutzen, falls vorhanden)</span>
+    <label>Einladungs-Link <span class="muted small">(https://discord.gg/… — damit funktioniert das Plugin auch ohne aktiviertes Widget; leer = Einladung aus dem Widget benutzen, falls vorhanden)</span>
       <input type="text" name="invite_url" value="<?php echo dwEsc(dwSetting('invite_url')); ?>" placeholder="https://discord.gg/…"></label>
     <label><input type="checkbox" name="widget_on" value="1"<?php echo $check('widget_on'); ?>> Widget auf der Startseite anzeigen</label>
     <label>Cache (Minuten) <span class="muted small">(so lange werden die Discord-Daten zwischengespeichert, 1–60)</span>

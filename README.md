@@ -47,7 +47,7 @@ Repository auf Plugin-Updates:
 | Besucherstatistik | `besucherstatistik` | 1.0.0 | Datenschutzfreundliche Besucherstatistik: Aufrufe und Besucher pro Tag, Top-Seiten und Herkunfts-Domains — ohne IP-Adressen und ohne Tracking-Cookies. |
 | Countdown | `countdown` | 1.0.0 | Countdown bis zum nächsten Event auf der Startseite. |
 | Discord-Webhook | `discord-webhook` | 1.0.0 | Sendet neue Wall-Beiträge, Forum-Themen und Events an einen Discord-Webhook. |
-| Discord-Server-Widget | `discord-widget` | 1.0.0 | Zeigt das Discord-Server-Widget auf der Startseite: Online-Anzahl, Mitglieder mit Avatar und Status sowie „Discord beitreten“-Button. Das Widget muss in den Discord-Servereinstellungen aktiviert sein. |
+| Discord-Server-Widget | `discord-widget` | 1.1.0 | Zeigt das Discord-Server-Widget auf der Startseite: Online-Anzahl, Mitglieder mit Avatar und Status sowie „Discord beitreten“-Button. Ohne aktiviertes Widget fällt es auf den Einladungs-Link zurück (Servername, Mitglieder- und Online-Anzahl). |
 | Einladungslink mit Punkten | `einladungslink` | 1.0.0 | Persönlicher Einladungslink je Mitglied: Werber und Eingeladener bekommen Punkte bei der Registrierung. Mit Cookie (30 Tage), IP-Limit gegen Missbrauch und Übersicht im Plugin Manager. |
 | E-Mail-Benachrichtigungen | `email-benachrichtigungen` | 1.0.0 | Mitglieder bekommen auf Wunsch E-Mails zu privaten Nachrichten, Freundschaftsanfragen, Events, Wall und Forum (Opt-in pro Typ, SMTP oder PHP mail()). Einstellungen im Plugin Manager. |
 | Event-Warteliste | `event-warteliste` | 1.0.0 | Teilnehmerlimit mit Warteliste und automatischem Nachrücken. |

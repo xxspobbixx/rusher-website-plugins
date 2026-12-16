@@ -52,8 +52,8 @@
     {
       "slug": "discord-widget",
       "name": "Discord-Server-Widget",
-      "version": "1.0.0",
-      "description": "Zeigt das Discord-Server-Widget auf der Startseite: Online-Anzahl, Mitglieder mit Avatar und Status sowie „Discord beitreten“-Button. Das Widget muss in den Discord-Servereinstellungen aktiviert sein.",
+      "version": "1.1.0",
+      "description": "Zeigt das Discord-Server-Widget auf der Startseite: Online-Anzahl, Mitglieder mit Avatar und Status sowie „Discord beitreten“-Button. Ohne aktiviertes Widget fällt es auf den Einladungs-Link zurück (Servername, Mitglieder- und Online-Anzahl).",
       "path": "plugins/discord-widget"
     },
     {
