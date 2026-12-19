@@ -175,7 +175,7 @@ if (!function_exists('pwaColor')) {
 if (!function_exists('pwaSplashSizes')) {
     /**
      * Apple-Startbildschirme: [Breite, Höhe, CSS-Breite, CSS-Höhe, DPR].
-     * Die PNGs liegen in assets/splash/splash-<B>x<H>.png (im ZIP
+     * Die PNGs liegen in assets/splash-<B>x<H>.png (im ZIP
      * enthalten; beim Update über das Plugins-Repository können sie
      * fehlen — dann zeigt iOS einfach den Hintergrund, siehe README).
      */
@@ -262,7 +262,7 @@ if (!function_exists('pwaHeadTags')) {
             foreach (pwaSplashSizes() as [$w, $h, $cssW, $cssH, $dpr]) {
                 $html .= '<link rel="apple-touch-startup-image" media="(device-width: ' . $cssW . 'px) and (device-height: '
                     . $cssH . 'px) and (-webkit-device-pixel-ratio: ' . $dpr . ') and (orientation: portrait)" href="'
-                    . pwaEsc($base . 'plugins/pwa-app/assets/splash/splash-' . $w . 'x' . $h . '.png') . '">' . "\n";
+                    . pwaEsc($base . 'plugins/pwa-app/assets/splash-' . $w . 'x' . $h . '.png') . '">' . "\n";
             }
         }
         return $html;
@@ -2175,7 +2175,7 @@ if (!function_exists('pwaRenderAdminPage')) {
     <label>Hintergrundfarbe <span class="muted small">(Hex, Startbildschirm der App)</span>
       <input type="text" name="background_color" maxlength="7" value="<?php echo pwaEsc(pwaColor('background_color')); ?>"></label>
     <label><input type="checkbox" name="shortcuts" value="1"<?php echo $check('shortcuts'); ?>> App-Verknüpfungen anzeigen <span class="muted small">(Wall, Forum, Events, Nachrichten bei langem Drücken aufs App-Symbol; Android/Chrome)</span></label>
-    <label><input type="checkbox" name="splash" value="1"<?php echo $check('splash'); ?>> Startbildschirme im Rusher-Design <span class="muted small">(Apple-Geräte; Bilder liegen im Plugin unter assets/splash/)</span></label>
+    <label><input type="checkbox" name="splash" value="1"<?php echo $check('splash'); ?>> Startbildschirme im Rusher-Design <span class="muted small">(Apple-Geräte; Bilder liegen im Plugin unter assets/)</span></label>
     <label><input type="checkbox" name="update_banner" value="1"<?php echo $check('update_banner'); ?>> Update-Hinweis in der App <span class="muted small">(„Neue Version verfügbar – Jetzt laden"; aus = Updates übernehmen sofort und still)</span></label>
   </div>
   <div class="card">
