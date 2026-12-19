@@ -1,5 +1,5 @@
 <?php
-// Spielserver-Status (Plugin, v1.0.0) — zeigt auf der Startseite, ob ein
+// Spielserver-Status (Plugin, v1.1.0) — zeigt auf der Startseite, ob ein
 // Spielserver online ist. Zwei Typen:
 //  - Minecraft: Server List Ping direkt per PHP-Socket (Handshake +
 //    Status-Request, kein externer Dienst, kein Query-Port nötig) mit
@@ -93,6 +93,17 @@ if (!function_exists('ssIsLoggedIn')) {
         } catch (Throwable $ex) {
         }
         return false;
+    }
+}
+
+if (!function_exists('ssIsPanelAdmin')) {
+    function ssIsPanelAdmin(): bool
+    {
+        try {
+            return function_exists('isPanelAdmin') && isPanelAdmin();
+        } catch (Throwable $ex) {
+            return false;
+        }
     }
 }
 
@@ -433,6 +444,9 @@ if (!function_exists('ssWidgetHtml')) {
         $cfg = ssConfig();
         $name = $cfg['name'] !== '' ? $cfg['name'] : 'Spielserver';
         $status = ssStatus($forcePreview);
+        if (!$status['configured'] && !$forcePreview && !ssIsPanelAdmin()) {
+            return ''; // Einrichtungs-Hinweis nur für Admins, nie für Gäste/Mitglieder.
+        }
         $online = !empty($status['online']);
 
         $html = '<section class="ss-widget" aria-label="Spielserver-Status">';

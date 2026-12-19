@@ -164,7 +164,7 @@
     {
       "slug": "spielserver-status",
       "name": "Spielserver-Status",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Zeigt den Status eines Spielservers auf der Startseite: Minecraft (Server List Ping mit Spielern, Version, MOTD) oder generischer TCP-Ping (online/offline + Antwortzeit). Mit Cache, ohne externen Dienst.",
       "path": "plugins/spielserver-status"
     },

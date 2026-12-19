@@ -63,7 +63,7 @@ Repository auf Plugin-Updates:
 | Quiz-Editor | `quiz-editor` | 1.0.0 | Mitglieder erstellen eigene Quizze — erst nach Freigabe spielbar. |
 | Saison-Effekte | `saison-effekte` | 1.0.0 | Schneeflocken im Winter und Konfetti bei Erfolgen. |
 | SEO-Paket | `seo-paket` | 1.0.0 | Meta-Tags, Open Graph, Canonical, robots.txt und XML-Sitemap. |
-| Spielserver-Status | `spielserver-status` | 1.0.0 | Zeigt den Status eines Spielservers auf der Startseite: Minecraft (Server List Ping mit Spielern, Version, MOTD) oder generischer TCP-Ping (online/offline + Antwortzeit). Mit Cache, ohne externen Dienst. |
+| Spielserver-Status | `spielserver-status` | 1.1.0 | Zeigt den Status eines Spielservers auf der Startseite: Minecraft (Server List Ping mit Spielern, Version, MOTD) oder generischer TCP-Ping (online/offline + Antwortzeit). Mit Cache, ohne externen Dienst. |
 | Telegram-Bridge | `telegram-bridge` | 1.0.0 | Sendet neue Wall-Beiträge, Forum-Themen und Events an einen Telegram-Chat. |
 | Tickets | `tickets` | 1.0.0 | Support-Tickets für Mitglieder mit Antworten vom Team. |
 | Turnier-Brackets | `turnier-brackets` | 1.0.0 | Single-Elimination-Turniere mit Anmeldung, Bracket-Ansicht, Ergebnis-Meldung und Punkten für Platz 1–3. Verwaltung im Plugin Manager, Turnierseite für Mitglieder. |
