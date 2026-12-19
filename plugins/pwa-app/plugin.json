@@ -1,1 +1,8 @@
-{"author":"Rusher-Website","category":"inhalt_design","description":"Macht die Seite als App installierbar (PWA): Web-App-Manifest, Service Worker mit Offline-Seite und „App installieren“-Button. Einstellungen im Plugin Manager.","name":"PWA / App installieren","slug":"pwa-app","version":"1.0.0"}
+{
+  "name": "PWA / App installieren",
+  "slug": "pwa-app",
+  "version": "1.1.0",
+  "author": "Rusher-Website",
+  "description": "Macht die Seite als App installierbar (PWA): Push-Benachrichtigungen, App-Verknüpfungen, Offline-Seiten, Startbildschirme und Update-Hinweis. Einstellungen im Plugin Manager.",
+  "category": "inhalt_design"
+}

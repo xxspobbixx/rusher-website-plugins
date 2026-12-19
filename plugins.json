@@ -136,8 +136,8 @@
     {
       "slug": "pwa-app",
       "name": "PWA / App installieren",
-      "version": "1.0.0",
-      "description": "Macht die Seite als App installierbar (PWA): Web-App-Manifest, Service Worker mit Offline-Seite und „App installieren“-Button. Einstellungen im Plugin Manager.",
+      "version": "1.1.0",
+      "description": "Macht die Seite als App installierbar (PWA): Push-Benachrichtigungen, App-Verknüpfungen, Offline-Seiten, Startbildschirme und Update-Hinweis. Einstellungen im Plugin Manager.",
       "path": "plugins/pwa-app"
     },
     {

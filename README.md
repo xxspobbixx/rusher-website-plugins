@@ -59,7 +59,7 @@ Repository auf Plugin-Updates:
 | Hilfe-Chatbot | `hilfe-chatbot` | 1.1.0 | Ausführlicher Hilfe-Bot für die Shoutbox (alle Kanäle, auch Chat-Leiste) mit Moderation und AutoMod: Mitglieder-Befehle (!hilfe, !regeln, !punkte, !event, !report, !wuerfel, !witz), Moderation (!warn, !timeout, !ban, !del, !lock, !userinfo, !modlog, !clearchat, !mute, !slowmode, !pin, !umfrage), AutoMod (Wort-, Link-, Caps-, Spam- und Zalgo-Filter mit Verwarnungs-Eskalation), Timer-Nachrichten, eigene Befehle, FAQ-Auto-Antworten und Mod-Log. Einstellungen im Plugin Manager. |
 | Link-Vorschau | `link-vorschau` | 1.0.0 | Zeigt unter Wall-Beiträgen eine Vorschaukarte für den ersten externen Link. |
 | Partner-Seiten | `partner-seiten` | 1.0.0 | Partner-Seiten mit Logo, Beschreibung und Kategorien, Klickzähler und Logo-Leiste auf der Startseite. Pflege im Plugin Manager. |
-| PWA / App installieren | `pwa-app` | 1.0.0 | Macht die Seite als App installierbar (PWA): Web-App-Manifest, Service Worker mit Offline-Seite und „App installieren“-Button. Einstellungen im Plugin Manager. |
+| PWA / App installieren | `pwa-app` | 1.1.0 | Macht die Seite als App installierbar (PWA): Push-Benachrichtigungen, App-Verknüpfungen, Offline-Seiten, Startbildschirme und Update-Hinweis. Einstellungen im Plugin Manager. |
 | Quiz-Editor | `quiz-editor` | 1.0.0 | Mitglieder erstellen eigene Quizze — erst nach Freigabe spielbar. |
 | Saison-Effekte | `saison-effekte` | 1.0.0 | Schneeflocken im Winter und Konfetti bei Erfolgen. |
 | SEO-Paket | `seo-paket` | 1.0.0 | Meta-Tags, Open Graph, Canonical, robots.txt und XML-Sitemap. |
